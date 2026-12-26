@@ -139,6 +139,7 @@ $("login").onclick=async()=>{
   message(error ? error.message : "Login successful.");
 };
 $("google").onclick = async () => {
+  alert("Google button clicked");
   const button = $("google");
   button.disabled = true;
   message("Connecting to Google...");
