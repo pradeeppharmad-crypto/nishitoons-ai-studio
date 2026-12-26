@@ -76,7 +76,20 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   <div id="dashMessage" class="muted"></div>
 </section>
 
-<section class="features">
+<section id="editor" class="panel" style="display:none">
+  <h2 id="projectTitle">My Animation</h2>
+  <p class="muted">Write your story in Telugu, Hindi or English.</p>
+
+  <textarea id="storyScript"
+    placeholder="Enter your story here..."
+    style="width:100%;min-height:220px;padding:14px">
+  </textarea>
+
+  <button id="saveStory">Save Story</button>
+  <button id="backDashboard" class="secondary">Back to Dashboard</button>
+
+  <div id="editorMessage" role="status"></div>
+</section><section class="features">
   <div class="feature"><strong>🎬 3D & 2D Animation</strong><p>Build animated scenes and cinematic stories.</p></div>
   <div class="feature"><strong>🎭 Character Studio</strong><p>Create characters for stories and reuse them across scenes.</p></div>
   <div class="feature"><strong>🎙️ Voice Studio</strong><p>Bring your own narration and plan scenes around it.</p></div>
@@ -138,7 +151,39 @@ $("logout").onclick=async()=>{
   showAuth();
   message("You have logged out.");
 };
-$("newProject").onclick=async()=>{
+  let currentProjectId = null;
+
+$("newProject").onclick = async () => {
+  const { data: { user } } = await client.auth.getUser();
+
+  if (!user) {
+    message("Please log in again.");
+    return;
+  }
+
+  const projectId = crypto.randomUUID();
+
+  const { error } = await client.from("projects").insert({
+    id: projectId,
+    user_id: user.id,
+    title: "My first animation",
+    language: $("language").value,
+    animation_style: "3d"
+  });
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  currentProjectId = projectId;
+
+  $("dashboard").style.display = "none";
+  $("editor").style.display = "block";
+  $("projectTitle").textContent = "My first animation";
+
+  message("Project created successfully!");
+};
   const {data:{user}}=await client.auth.getUser();
   if(!user)return;
   const {error}=await client.from("projects").insert({
