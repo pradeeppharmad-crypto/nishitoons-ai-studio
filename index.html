@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NishiToons AI Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:#f7f7fb;font-family:system-ui,-apple-system,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;border-bottom:1px solid #252938}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+select,input,button{font:inherit}
+select{background:#171b29;color:white;border:1px solid #34394a;border-radius:10px;padding:10px}
+main{max-width:1050px;margin:auto;padding:65px 22px}
+.hero{text-align:center;margin-bottom:38px}
+.tag{color:#b9a4ff;font-size:13px;letter-spacing:2px;font-weight:700}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:18px 0}
+h1 span{color:#a78bfa}
+.subtitle{color:#a6adbd;max-width:620px;margin:0 auto;line-height:1.7}
+.panel{max-width:460px;margin:35px auto;background:#131725;border:1px solid #30364a;border-radius:20px;padding:25px}
+.panel h2{margin:0 0 8px}
+.muted{color:#9ca5b7;font-size:14px}
+input{width:100%;padding:14px;margin:9px 0;background:#090e19;color:white;border:1px solid #34394a;border-radius:10px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#8b5cf6;color:white;font-weight:700;margin-top:10px;cursor:pointer}
+button.secondary{background:#242b3d;border:1px solid #414a60}
+button:disabled{opacity:.5}
+#message{font-size:13px;color:#c4b5fd;min-height:22px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:55px}
+.feature{padding:20px;background:#121725;border:1px solid #292f40;border-radius:15px}
+.feature p{color:#a6adbd;font-size:14px;line-height:1.6}
+#dashboard{display:none}
+.credit{display:inline-block;background:#24203c;color:#d8c8ff;padding:9px 14px;border-radius:30px}
+footer{text-align:center;padding:35px;color:#778094;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Nishi<span>Toons</span> AI Studio</div>
+  <select id="language" aria-label="Language">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</header>
+
+<main>
+<section class="hero">
+  <div class="tag">YOUR CREATIVE WORLD STARTS HERE</div>
+  <h1>Turn stories into<br><span>animated worlds.</span></h1>
+  <p class="subtitle">Create stories, characters and animated videos with AI. Build in Telugu, Hindi or English. Your imagination is the limit.</p>
+</section>
+
+<section class="panel" id="authPanel">
+  <h2 id="formTitle">Create your account</h2>
+  <p class="muted">Join creators building something extraordinary.</p>
+  <input id="email" type="email" placeholder="Email address" autocomplete="email">
+  <input id="password" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+  <button id="signup">Create free account</button>
+  <button id="login" class="secondary">Log in</button>
+  <button id="google" class="secondary">Continue with Google</button>
+  <div id="message" role="status"></div>
+  <p class="muted">By registering, you agree to use the platform responsibly.</p>
+</section>
+
+<section id="dashboard" class="panel">
+  <h2>Welcome to your studio!</h2>
+  <p class="muted" id="userEmail"></p>
+  <p><span class="credit" id="credits">Checking credits…</span></p>
+  <p class="muted">Your creator workspace is ready for the next development stage.</p>
+  <button id="newProject">Start a new project</button>
+  <button id="logout" class="secondary">Log out</button>
+  <div id="dashMessage" class="muted"></div>
+</section>
+
+<section class="features">
+  <div class="feature"><strong>🎬 3D & 2D Animation</strong><p>Build animated scenes and cinematic stories.</p></div>
+  <div class="feature"><strong>🎭 Character Studio</strong><p>Create characters for stories and reuse them across scenes.</p></div>
+  <div class="feature"><strong>🎙️ Voice Studio</strong><p>Bring your own narration and plan scenes around it.</p></div>
+  <div class="feature"><strong>🌏 Three languages</strong><p>Create in Telugu, Hindi and English.</p></div>
+</section>
+</main>
+<footer>© 2026 NishiToons AI Studio · Imagine. Create. Animate.</footer>
+
+<script>
+const SUPABASE_URL = "https://mnphokupznywdrlbnkxk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ZOzxj4huoHUdk4B-_U3rDQ_Dd_P7-4M";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+function message(text){$("message").textContent=text;}
+function showDashboard(user){
+  $("authPanel").style.display="none";
+  $("dashboard").style.display="block";
+  $("userEmail").textContent=user.email || "Signed in";
+  loadCredits(user.id);
+}
+function showAuth(){
+  $("authPanel").style.display="block";
+  $("dashboard").style.display="none";
+}
+async function loadCredits(userId){
+  const {data,error}=await client.from("credit_accounts")
+    .select("balance").eq("user_id",userId).maybeSingle();
+  $("credits").textContent=error ? "Credits will appear after account setup" :
+    `${data?.balance ?? 0} free credits`;
+}
+$("signup").onclick=async()=>{
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email || password.length<6){message("Enter a valid email and a password of at least 6 characters.");return;}
+  message("Creating your account…");
+  const {data,error}=await client.auth.signUp({
+    email,password,
+    options:{emailRedirectTo:window.location.origin}
+  });
+  if(error){message(error.message);return;}
+  message(data.session ? "Account created! Welcome to NishiToons." : "Check your email to confirm your account.");
+};
+$("login").onclick=async()=>{
+  const email=$("email").value.trim(),password=$("password").value;
+  message("Signing in…");
+  const {error}=await client.auth.signInWithPassword({email,password});
+  message(error ? error.message : "Login successful.");
+};
+$("google").onclick=async()=>{
+  message("Opening Google sign-in…");
+  const {error}=await client.auth.signInWithOAuth({
+    provider:"google",
+    options:{redirectTo:window.location.origin}
+  });
+  if(error)message(error.message);
+};
+$("logout").onclick=async()=>{
+  await client.auth.signOut();
+  showAuth();
+  message("You have logged out.");
+};
+$("newProject").onclick=async()=>{
+  const {data:{user}}=await client.auth.getUser();
+  if(!user)return;
+  const {error}=await client.from("projects").insert({
+    user_id:user.id,
+    title:"My first animation",
+    language:$("language").value,
+    animation_style:"3d"
+  });
+  $("dashMessage").textContent=error ? error.message : "Project created successfully!";
+};
+$("language").onchange=async()=>{
+  const {data:{user}}=await client.auth.getUser();
+  if(user)await client.from("profiles").update({
+    preferred_language:$("language").value
+  }).eq("id",user.id);
+};
+client.auth.onAuthStateChange((_event,session)=>{
+  if(session?.user)showDashboard(session.user);
+  else showAuth();
+});
+client.auth.getSession().then(({data})=>{
+  if(data.session?.user)showDashboard(data.session.user);
+});
+</script>
+</body>
+</html>
