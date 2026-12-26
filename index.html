@@ -184,16 +184,6 @@ $("newProject").onclick = async () => {
 
   message("Project created successfully!");
 };
-  const {data:{user}}=await client.auth.getUser();
-  if(!user)return;
-  const {error}=await client.from("projects").insert({
-    user_id:user.id,
-    title:"My first animation",
-    language:$("language").value,
-    animation_style:"3d"
-  });
-  $("dashMessage").textContent=error ? error.message : "Project created successfully!";
-};
 $("language").onchange=async()=>{
   const {data:{user}}=await client.auth.getUser();
   if(user)await client.from("profiles").update({
