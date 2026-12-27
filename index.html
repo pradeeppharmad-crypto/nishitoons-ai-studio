@@ -88,6 +88,8 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   <button id="saveStory">Save Story</button>
   <button id="generateScenes">Generate Animation Plan</button>
 <div id="aiResult"></div>
+  <button id="generateImages">Generate Scene Images</button>
+<div id="imageResults"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
 
   <div id="editorMessage" role="status"></div>
@@ -102,7 +104,6 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
 
 <script>
 const SUPABASE_URL = "https://mnphokupznywdrlbnkxk.supabase.co";
-alert("NishiToons JavaScript is running");
 const SUPABASE_KEY = "sb_publishable_ZOzxj4huoHUdk4B-_U3rDQ_Dd_P7-4M";
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -142,7 +143,6 @@ $("login").onclick=async()=>{
   message(error ? error.message : "Login successful.");
 };
 $("google").onclick = async () => {
-  alert("Google button clicked");
   const button = $("google");
   button.disabled = true;
   message("Connecting to Google...");
