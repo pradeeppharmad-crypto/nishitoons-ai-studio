@@ -377,7 +377,7 @@ $("sceneImageUpload").onchange = (event) => {
 
   const preview = $("sceneImagePreview");
   preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
+  $("sceneContainer").style.display = "block";
 };
   $("previewAnimation").onclick = () => {
   const preview = $("sceneImagePreview");
