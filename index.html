@@ -37,22 +37,30 @@ button:disabled{opacity:.5}
 footer{text-align:center;padding:35px;color:#778094;font-size:13px}
 #fogEffect {
   position: relative;
-  height: 80px;
-  margin-top: -80px;
+  height: 100px;
+  margin-top: -100px;
   pointer-events: none;
   overflow: hidden;
   background: linear-gradient(
-    to right,
+    90deg,
     transparent,
-    rgba(210,220,230,0.35),
+    rgba(220,230,240,0.65),
+    rgba(220,230,240,0.25),
     transparent
   );
-  animation: movingFog 5s ease-in-out infinite alternate;
+  animation: movingFog 4s ease-in-out infinite alternate;
+  z-index: 5;
 }
 
 @keyframes movingFog {
-  from { transform: translateX(-40px); opacity: 0.2; }
-  to { transform: translateX(40px); opacity: 0.8; }
+  from {
+    transform: translateX(-60px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(60px);
+    opacity: 1;
+  }
 }
 </style>
 </head>
@@ -119,9 +127,9 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   id="sceneImagePreview"
   style="display:none;width:100%;border-radius:12px;margin-top:12px"
 >
+  <div id="fogEffect"></div>
   <button id="previewAnimation">Preview Animation</button>
 <div id="animationPreview"></div>
-  <div id="fogEffect"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
 
   <div id="editorMessage" role="status"></div>
