@@ -60,6 +60,22 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
     opacity: .9;
   }
 }
+  #headlightGlow {
+  position: relative;
+  height: 35px;
+  margin-top: -70px;
+  pointer-events: none;
+  z-index: 6;
+  background:
+    radial-gradient(ellipse at 62% 50%, rgba(255,220,130,.65), transparent 18%),
+    radial-gradient(ellipse at 88% 50%, rgba(255,220,130,.65), transparent 18%);
+  animation: headlightPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes headlightPulse {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
 </style>
 </head>
 <body>
@@ -126,6 +142,7 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   style="display:none;width:100%;border-radius:12px;margin-top:12px"
 >
   <div id="fogEffect"></div>
+  <div id="headlightGlow"></div>
   <button id="previewAnimation">Preview Animation</button>
 <div id="animationPreview"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
