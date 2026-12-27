@@ -264,6 +264,56 @@ $("generateScenes").onclick = async () => {
   button.disabled = false;
   button.textContent = "Generate Animation Plan";
 };
+  $("generateImages").onclick = async () => {
+  const button = $("generateImages");
+  const story = $("storyScript").value.trim();
+
+  if (!story) {
+    $("imageResults").textContent = "Please enter your story first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating image...";
+
+  try {
+    const { data: { session } } = await client.auth.getSession();
+
+    if (!session) {
+      throw new Error("Please log in again.");
+    }
+
+    const response = await fetch("/api/generate-image", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        prompt: story + ". Cinematic 3D animation scene."
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.details || data.error || "Image generation failed");
+    }
+
+    const img = document.createElement("img");
+    img.src = data.image;
+    img.style.width = "100%";
+    img.style.borderRadius = "12px";
+
+    $("imageResults").replaceChildren(img);
+
+  } catch (error) {
+    $("imageResults").textContent = "Error: " + error.message;
+  }
+
+  button.disabled = false;
+  button.textContent = "Generate Scene Images";
+};
 $("language").onchange = async () => {
   const { data: { user } } = await client.auth.getUser();
 
