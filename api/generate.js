@@ -51,8 +51,13 @@ export default async function handler(req, res) {
     const result = await response.json();
 
     if (!response.ok) {
-      return res.status(500).json({ error: "AI generation failed" });
-    }
+  const errorText = JSON.stringify(result);
+  console.error("Gemini error:", response.status, errorText);
+  return res.status(502).json({
+    error: "Gemini API error",
+    details: errorText
+  });
+}
 
     return res.status(200).json({
       result: result.candidates?.[0]?.content?.parts?.[0]?.text || ""
