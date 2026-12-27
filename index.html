@@ -100,6 +100,8 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   id="sceneImagePreview"
   style="display:none;width:100%;border-radius:12px;margin-top:12px"
 >
+  <button id="previewAnimation">Preview Animation</button>
+<div id="animationPreview"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
 
   <div id="editorMessage" role="status"></div>
@@ -332,6 +334,28 @@ $("sceneImageUpload").onchange = (event) => {
   const preview = $("sceneImagePreview");
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
+};
+  $("previewAnimation").onclick = () => {
+  const preview = $("sceneImagePreview");
+
+  if (!preview.src || preview.style.display === "none") {
+    alert("Upload your scene image first.");
+    return;
+  }
+
+  preview.style.animation = "none";
+
+  const style = document.createElement("style");
+  style.textContent = `
+    @keyframes cinematicZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.18); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  preview.style.animation = "cinematicZoom 8s ease-in-out infinite alternate";
+  $("previewAnimation").textContent = "Animation Playing";
 };
   $("language").onchange = async () => {
   const { data: { user } } = await client.auth.getUser();
