@@ -201,17 +201,15 @@ $("newProject").onclick = async () => {
   $("projectTitle").textContent = "My first animation";
 
   message("Project created successfully!");
-};
-  $("saveStory").onclick = async () => {
+          
+$("saveStory").onclick = async () => {
   const { data: { user } } = await client.auth.getUser();
 
   if (!user || !currentProjectId) {
-    message("Please select a project and log in.");
+    $("editorMessage").textContent = "Please select a project and log in.";
     return;
   }
-$("editorMessage").textContent = error
-  ? "Save failed: " + error.message
-  : "Story saved successfully!";
+
   const { error } = await client
     .from("projects")
     .update({
@@ -221,19 +219,29 @@ $("editorMessage").textContent = error
     .eq("id", currentProjectId)
     .eq("user_id", user.id);
 
-  $("language").onchange=async()=>{
-  const {data:{user}}=await client.auth.getUser();
-  if(user)await client.from("profiles").update({
-    preferred_language:$("language").value
-  }).eq("id",user.id);
+  $("editorMessage").textContent = error
+    ? "Save failed: " + error.message
+    : "Story saved successfully!";
 };
-client.auth.onAuthStateChange((_event,session)=>{
-  if(session?.user)showDashboard(session.user);
+
+$("language").onchange = async () => {
+  const { data: { user } } = await client.auth.getUser();
+
+  if (user) {
+    await client.from("profiles").update({
+      preferred_language: $("language").value
+    }).eq("id", user.id);
+  }
+};
+
+client.auth.onAuthStateChange((_event, session) => {
+  if (session?.user) showDashboard(session.user);
   else showAuth();
 });
-client.auth.getSession().then(({data})=>{
-  if(data.session?.user)showDashboard(data.session.user);
+
+client.auth.getSession().then(({ data }) => {
+  if (data.session?.user) showDashboard(data.session.user);
 });
-</script>
+ </script>
 </body>
 </html>
