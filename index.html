@@ -255,7 +255,7 @@ $("generateScenes").onclick = async () => {
 
     $("aiResult").textContent = response.ok
       ? data.result
-      : "Error: " + data.error;
+        : "Error: " + data.error + "\n" + (data.details || "");
 
   } catch (error) {
     $("aiResult").textContent = "Something went wrong. Please try again.";
