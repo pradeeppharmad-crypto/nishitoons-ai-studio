@@ -212,6 +212,7 @@ $("google").onclick = async () => {
         }
       }
     });
+    if (error) throw error;
 
     if (error) {
       message("Google login error: " + error.message);
