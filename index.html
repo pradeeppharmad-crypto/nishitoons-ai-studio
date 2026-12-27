@@ -138,11 +138,13 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   accept="image/*"
 >
 <img
-  id="sceneImagePreview"
-  style="display:none;width:100%;border-radius:12px;margin-top:12px"
->
+  <div id="sceneContainer">
+  <img id="sceneImagePreview"
+       style="display:none;width:100%;border-radius:12px">
+
   <div id="fogEffect"></div>
   <div id="headlightGlow"></div>
+</div>
   <button id="previewAnimation">Preview Animation</button>
 <div id="animationPreview"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
