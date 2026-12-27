@@ -144,6 +144,9 @@ footer{text-align:center;padding:35px;color:#778094;font-size:13px}
   <div id="headlightGlow"></div>
 </div>
   <button id="previewAnimation">Preview Animation</button>
+  <h3>Upload Scene 2 — The Mysterious Girl</h3>
+<input type="file" id="scene2Upload" accept="image/*">
+<img id="scene2Preview" style="display:none;width:100%;border-radius:12px;margin-top:12px">
 <div id="animationPreview"></div>
   <button id="backDashboard" class="secondary">Back to Dashboard</button>
 
@@ -385,6 +388,14 @@ $("sceneImageUpload").onchange = (event) => {
 
   preview.src = imageURL;
 };    
+  $("scene2Upload").onchange = (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const preview = $("scene2Preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+};
   $("previewAnimation").onclick = () => {
   const preview = $("sceneImagePreview");
 
