@@ -374,6 +374,12 @@ $("generateImages").onclick = async () => {
   button.textContent = "Generate Scene Images";
 };
 $("sceneImageUpload").onchange = (event) => {
+  $("scene2Preview").onclick = () => {
+  const preview = $("scene2Preview");
+
+  preview.style.animation =
+    "cinematicZoom 8s ease-in-out infinite alternate";
+};
   const file = event.target.files[0];
 
   if (!file) return;
