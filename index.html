@@ -202,7 +202,8 @@ $("newProject").onclick = async () => {
   $("projectTitle").textContent = "My first animation";
 
   message("Project created successfully!");
-          
+};
+
 $("saveStory").onclick = async () => {
   const { data: { user } } = await client.auth.getUser();
 
