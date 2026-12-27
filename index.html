@@ -322,7 +322,7 @@ $("generateScenes").onclick = async () => {
   button.disabled = false;
   button.textContent = "Generate Animation Plan";
 };
-  $("generateImages").onclick = async () => {
+$("generateImages").onclick = async () => {
   const button = $("generateImages");
   const story = $("storyScript").value.trim();
 
@@ -337,9 +337,7 @@ $("generateScenes").onclick = async () => {
   try {
     const { data: { session } } = await client.auth.getSession();
 
-    if (!session) {
-      throw new Error("Please log in again.");
-    }
+    if (!session) throw new Error("Please log in again.");
 
     const response = await fetch("/api/generate-image", {
       method: "POST",
@@ -355,7 +353,7 @@ $("generateScenes").onclick = async () => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.details || data.error || "Image generation failed");
+      throw new Error(data.details || data.error);
     }
 
     const img = document.createElement("img");
@@ -370,7 +368,8 @@ $("generateScenes").onclick = async () => {
   }
 
   button.disabled = false;
-  button.textContent = "Generate Scene
+  button.textContent = "Generate Scene Images";
+};
 $("sceneImageUpload").onchange = (event) => {
   const file = event.target.files[0];
 
