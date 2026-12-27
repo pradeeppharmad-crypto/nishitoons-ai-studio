@@ -324,7 +324,16 @@ $("generateScenes").onclick = async () => {
   button.disabled = false;
   button.textContent = "Generate Scene Images";
 };
-$("language").onchange = async () => {
+$("sceneImageUpload").onchange = (event) => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const preview = $("sceneImagePreview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+};
+  $("language").onchange = async () => {
   const { data: { user } } = await client.auth.getUser();
 
   if (user) {
