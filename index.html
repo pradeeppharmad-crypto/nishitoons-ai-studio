@@ -367,17 +367,22 @@ $("generateScenes").onclick = async () => {
   }
 
   button.disabled = false;
-  button.textContent = "Generate Scene Images";
-};
+  button.textContent = "Generate Scene };
 $("sceneImageUpload").onchange = (event) => {
   const file = event.target.files[0];
 
   if (!file) return;
 
   const preview = $("sceneImagePreview");
-  preview.src = URL.createObjectURL(file);
-  $("sceneContainer").style.display = "block";
-};
+  const imageURL = URL.createObjectURL(file);
+
+  preview.onload = () => {
+    $("sceneContainer").style.display = "block";
+    preview.style.display = "block";
+  };
+
+  preview.src = imageURL;
+};    
   $("previewAnimation").onclick = () => {
   const preview = $("sceneImagePreview");
 
